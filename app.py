@@ -1,0 +1,139 @@
+
+import json
+import logging
+import os
+import sys
+import time
+import traceback
+from datetime import date, datetime
+from pathlib import Path
+
+from dotenv import load_dotenv
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import Select, WebDriverWait
+
+from mail import send_mail
+
+
+
+
+def login(driver):
+    print('start login...')
+
+    email_input_loc = (By.CSS_SELECTOR, '#email')
+    email_input_ele = wait_for_element(driver, email_input_loc)
+    email_input_ele.send_keys(os.environ.get('NAME'))
+    time.sleep(10)
+
+    passw_input_ele = driver.find_element(By.CSS_SELECTOR, '#passwd')
+    passw_input_ele.send_keys(os.environ.get('PASSW'))
+    time.sleep(10)
+
+    login_btn_ele = driver.find_element(
+        By.CSS_SELECTOR, '#SubmitLogin')
+    login_btn_ele.click()
+    time.sleep(3)
+    
+    return driver
+
+
+def wait_for_element(driver, locator, timeout=30):
+    """
+    Wait for a single element to be present in the DOM and visible.
+
+    Args:
+        driver: Selenium WebDriver instance
+        locator: Tuple containing (By, locator) for the element
+        timeout: Maximum wait time in seconds (default is 30 seconds)
+
+    Returns:
+        WebElement instance for the waited element
+    """
+    wait = WebDriverWait(driver, timeout)
+    element = wait.until(EC.visibility_of_element_located(locator))
+    return element
+
+
+
+def get_data(headless, debug):
+    options = Options()
+    options.add_argument("--disable-search-engine-choice-screen")
+    # Disable notification pop-ups
+    options.add_argument("--disable-notifications")
+
+    if headless:
+        options.add_argument('--headless=new')
+
+    if debug:
+        driver = webdriver.Chrome(options=options)
+    else:
+        host = os.getenv('HOST')
+        driver = webdriver.Remote(command_executor=host, options=options)
+
+    driver.maximize_window()
+    print('webdriver ok')
+    logging.info('webdriver ok')
+    driver.implicitly_wait(3)
+    login_needed = False
+
+    URL = 'https://www.brnoid.cz/cs/moje-jizdenky?from=idsjmk'
+    driver.get(URL)
+    
+    driver = login(driver)
+
+    for i in range(1):
+        prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
+        prenest_ele = wait_for_element(driver, prenest_loc)
+        prenest_ele.click()
+        
+        
+        potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
+        potvrdit_ele = wait_for_element(driver, potvrdit_loc)
+        potvrdit_ele.click()
+        print('round finished')
+        
+    driver.quit()
+
+
+if __name__ == '__main__':
+
+    debug = True
+    headless = False
+    finished_ok = False
+
+    load_dotenv()
+
+    Path('./logs').mkdir(exist_ok=True)
+    logfile = f'logs/dpmb{date.today()}.log'
+    root_logger = logging.getLogger()
+    root_logger.setLevel(logging.INFO)
+    handler = logging.FileHandler(logfile, 'a', 'utf-8')
+    handler.setFormatter(logging.Formatter(
+        '%(asctime)s - %(levelname)s - %(message)s'))
+    root_logger.addHandler(handler)
+
+    print('program started')
+    logging.info('program started')
+
+    if debug:
+        get_data(headless, debug)  # debug ON
+    else:
+        for i in range(3):
+            try:
+                get_data(headless, debug)
+                print('finished normally')
+                logging.info('finished normally')
+                finished_ok = True
+                break
+            except Exception as e:
+                error_message = traceback.format_exc()
+                print(f'Exception occured: {error_message}')
+                logging.error(f'Exception occured: {error_message}')
+                time.sleep(180)
+
+    if not finished_ok:
+        send_mail('salinkarta issue...', None)
