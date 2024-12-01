@@ -1,24 +1,20 @@
 
-import json
+
 import logging
 import os
-import sys
 import time
 import traceback
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support.ui import WebDriverWait
 
 from mail import send_mail
-
-
 
 
 def login(driver):
@@ -78,14 +74,13 @@ def get_data(headless, debug):
     print('webdriver ok')
     logging.info('webdriver ok')
     driver.implicitly_wait(3)
-    login_needed = False
 
     URL = 'https://www.brnoid.cz/cs/moje-jizdenky?from=idsjmk'
     driver.get(URL)
     
     driver = login(driver)
 
-    for i in range(1):
+    for _ in range(2):
         prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
         prenest_ele = wait_for_element(driver, prenest_loc)
         prenest_ele.click()
@@ -101,8 +96,8 @@ def get_data(headless, debug):
 
 if __name__ == '__main__':
 
-    debug = True
-    headless = False
+    DEBUG = True
+    HEADLESS = False
     finished_ok = False
 
     load_dotenv()
@@ -119,12 +114,12 @@ if __name__ == '__main__':
     print('program started')
     logging.info('program started')
 
-    if debug:
-        get_data(headless, debug)  # debug ON
+    if DEBUG:
+        get_data(HEADLESS, DEBUG)  # debug ON
     else:
         for i in range(3):
             try:
-                get_data(headless, debug)
+                get_data(HEADLESS, DEBUG)
                 print('finished normally')
                 logging.info('finished normally')
                 finished_ok = True
@@ -135,5 +130,5 @@ if __name__ == '__main__':
                 logging.error(f'Exception occured: {error_message}')
                 time.sleep(180)
 
-    if not finished_ok:
-        send_mail('salinkarta issue...', None)
+        if not finished_ok:
+            send_mail('salinkarta issue...', None)
