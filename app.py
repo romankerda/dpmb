@@ -28,7 +28,11 @@ def login(driver):
     passw_input_ele = driver.find_element(By.CSS_SELECTOR, '#passwd')
     passw_input_ele.send_keys(os.environ.get('PASSW'))
     time.sleep(10)
-
+    
+    robot_check = driver.find_element(By.CSS_SELECTOR, '#altcha_checkbox')
+    robot_check.click()
+    
+    
     login_btn_ele = driver.find_element(
         By.CSS_SELECTOR, '#SubmitLogin')
     login_btn_ele.click()
