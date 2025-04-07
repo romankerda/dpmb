@@ -96,8 +96,8 @@ def get_data(headless, debug):
 
 if __name__ == '__main__':
 
-    DEBUG = True
-    HEADLESS = False
+    DEBUG = False
+    HEADLESS = True
     finished_ok = False
 
     load_dotenv()

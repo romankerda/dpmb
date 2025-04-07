@@ -1,0 +1,96 @@
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/usr/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 652, in auth
+    authobject(challenge).encode('ascii'), eol='')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'

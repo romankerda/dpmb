@@ -1,0 +1,100 @@
+2025-04-06 04:22:01,370 - INFO - program started
+2025-04-06 04:22:02,134 - INFO - webdriver ok
+2025-04-06 04:22:58,063 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 122, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 85, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 53, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0xaaaabb6df804 <unknown>
+#1 0xaaaabb235168 <unknown>
+#2 0xaaaabb273f94 <unknown>
+#3 0xaaaabb2b2f10 <unknown>
+#4 0xaaaabb2694f8 <unknown>
+#5 0xaaaabb26a170 <unknown>
+#6 0xaaaabb6b2204 <unknown>
+#7 0xaaaabb6b50dc <unknown>
+#8 0xaaaabb6b4c90 <unknown>
+#9 0xaaaabb6a3928 <unknown>
+#10 0xaaaabb6b5714 <unknown>
+#11 0xaaaabb68c850 <unknown>
+#12 0xaaaabb6cf90c <unknown>
+#13 0xaaaabb6cfaf0 <unknown>
+#14 0xaaaabb6de950 <unknown>
+#15 0xffffbcac5978 <unknown>
+#16 0xffffbcb2b7d8 <unknown>
+
+
+2025-04-06 04:25:59,196 - INFO - webdriver ok
+2025-04-06 04:26:56,336 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 122, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 85, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 53, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0xaaaac91ef804 <unknown>
+#1 0xaaaac8d45168 <unknown>
+#2 0xaaaac8d83f94 <unknown>
+#3 0xaaaac8dc2f10 <unknown>
+#4 0xaaaac8d794f8 <unknown>
+#5 0xaaaac8d7a170 <unknown>
+#6 0xaaaac91c2204 <unknown>
+#7 0xaaaac91c50dc <unknown>
+#8 0xaaaac91c4c90 <unknown>
+#9 0xaaaac91b3928 <unknown>
+#10 0xaaaac91c5714 <unknown>
+#11 0xaaaac919c850 <unknown>
+#12 0xaaaac91df90c <unknown>
+#13 0xaaaac91dfaf0 <unknown>
+#14 0xaaaac91ee950 <unknown>
+#15 0xffffbae45978 <unknown>
+#16 0xffffbaeab7d8 <unknown>
+
+
+2025-04-06 04:29:57,462 - INFO - webdriver ok
+2025-04-06 04:30:54,724 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 122, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 85, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 53, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0xaaaab1a9f804 <unknown>
+#1 0xaaaab15f5168 <unknown>
+#2 0xaaaab1633f94 <unknown>
+#3 0xaaaab1672f10 <unknown>
+#4 0xaaaab16294f8 <unknown>
+#5 0xaaaab162a170 <unknown>
+#6 0xaaaab1a72204 <unknown>
+#7 0xaaaab1a750dc <unknown>
+#8 0xaaaab1a74c90 <unknown>
+#9 0xaaaab1a63928 <unknown>
+#10 0xaaaab1a75714 <unknown>
+#11 0xaaaab1a4c850 <unknown>
+#12 0xaaaab1a8f90c <unknown>
+#13 0xaaaab1a8faf0 <unknown>
+#14 0xaaaab1a9e950 <unknown>
+#15 0xffff8aa85978 <unknown>
+#16 0xffff8aaeb7d8 <unknown>
+
+
