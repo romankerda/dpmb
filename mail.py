@@ -29,7 +29,7 @@ def send_mail(body, file_paths):
                 {body}<br>"""
 
     # Embed each image inside the div as an inline image in the HTML
-    if file_paths:
+    if file_paths is not None:
         for i, file_path in enumerate(file_paths):
             with open(file_path, "rb") as img_file:
                 img_data = img_file.read()
