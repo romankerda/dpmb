@@ -98,3 +98,203 @@ Stacktrace:
 #16 0xffff9b94b7d8 <unknown>
 
 
+2025-04-07 11:22:12,538 - INFO - program started
+2025-04-07 11:22:13,337 - INFO - webdriver ok
+2025-04-07 11:22:34,903 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 93, in get_data
+    driver = login(driver)
+             ^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 39, in login
+    login_btn_ele = wait_for_element(driver, login_bnt_loc)
+                                             ^^^^^^^^^^^^^
+NameError: name 'login_bnt_loc' is not defined. Did you mean: 'login_btn_loc'?
+
+2025-04-07 11:23:17,468 - INFO - program started
+2025-04-07 11:23:18,710 - INFO - webdriver ok
+2025-04-07 11:23:54,172 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 51, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 96, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/expected_conditions.py", line 156, in _predicate
+    return _element_if_visible(driver.find_element(*locator))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 766, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 380, in execute
+    self.error_handler.check_response(response)
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py", line 228, in check_response
+    raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selenium.common.exceptions.UnexpectedAlertPresentException: Alert Text: Ověřování... počkejte.
+Message: unexpected alert open: {Alert text : Ověřování... počkejte.}
+  (Session info: chrome=132.0.6834.159)
+Stacktrace:
+#0 0xaaaac6f7f804 <unknown>
+#1 0xaaaac6ad5168 <unknown>
+#2 0xaaaac6b52e04 <unknown>
+#3 0xaaaac6b094f8 <unknown>
+#4 0xaaaac6b0a170 <unknown>
+#5 0xaaaac6f52204 <unknown>
+#6 0xaaaac6f550dc <unknown>
+#7 0xaaaac6f54c90 <unknown>
+#8 0xaaaac6f43928 <unknown>
+#9 0xaaaac6f55714 <unknown>
+#10 0xaaaac6f2c850 <unknown>
+#11 0xaaaac6f6f90c <unknown>
+#12 0xaaaac6f6faf0 <unknown>
+#13 0xaaaac6f7e950 <unknown>
+#14 0xffff8d695978 <unknown>
+#15 0xffff8d6fb7d8 <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 134, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 97, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 55, in wait_for_element
+    WebDriverWait(driver, 10).until(EC.alert_is_present())
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+2025-04-07 11:32:37,356 - INFO - program started
+2025-04-07 11:32:38,697 - INFO - webdriver ok
+2025-04-07 11:33:00,640 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 135, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 94, in get_data
+    driver = login(driver)
+             ^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 40, in login
+    print(login_btn.ele.text)
+          ^^^^^^^^^
+NameError: name 'login_btn' is not defined. Did you mean: 'login_btn_loc'?
+
+2025-04-07 11:33:24,700 - INFO - program started
+2025-04-07 11:33:25,988 - INFO - webdriver ok
+2025-04-07 11:34:01,432 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 52, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 96, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/expected_conditions.py", line 156, in _predicate
+    return _element_if_visible(driver.find_element(*locator))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 766, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 380, in execute
+    self.error_handler.check_response(response)
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py", line 228, in check_response
+    raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selenium.common.exceptions.UnexpectedAlertPresentException: Alert Text: Ověřování... počkejte.
+Message: unexpected alert open: {Alert text : Ověřování... počkejte.}
+  (Session info: chrome=132.0.6834.159)
+Stacktrace:
+#0 0xaaaacc21f804 <unknown>
+#1 0xaaaacbd75168 <unknown>
+#2 0xaaaacbdf2e04 <unknown>
+#3 0xaaaacbda94f8 <unknown>
+#4 0xaaaacbdaa170 <unknown>
+#5 0xaaaacc1f2204 <unknown>
+#6 0xaaaacc1f50dc <unknown>
+#7 0xaaaacc1f4c90 <unknown>
+#8 0xaaaacc1e3928 <unknown>
+#9 0xaaaacc1f5714 <unknown>
+#10 0xaaaacc1cc850 <unknown>
+#11 0xaaaacc20f90c <unknown>
+#12 0xaaaacc20faf0 <unknown>
+#13 0xaaaacc21e950 <unknown>
+#14 0xffff89de5978 <unknown>
+#15 0xffff89e4b7d8 <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 135, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 98, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 56, in wait_for_element
+    WebDriverWait(driver, 10).until(EC.alert_is_present())
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+2025-04-07 11:37:17,779 - INFO - program started
+2025-04-07 11:37:18,945 - INFO - webdriver ok
+2025-04-07 11:37:54,610 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 54, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 96, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/expected_conditions.py", line 156, in _predicate
+    return _element_if_visible(driver.find_element(*locator))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 766, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 380, in execute
+    self.error_handler.check_response(response)
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py", line 228, in check_response
+    raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selenium.common.exceptions.UnexpectedAlertPresentException: Alert Text: Ověřování... počkejte.
+Message: unexpected alert open: {Alert text : Ověřování... počkejte.}
+  (Session info: chrome=132.0.6834.159)
+Stacktrace:
+#0 0xaaaae89ef804 <unknown>
+#1 0xaaaae8545168 <unknown>
+#2 0xaaaae85c2e04 <unknown>
+#3 0xaaaae85794f8 <unknown>
+#4 0xaaaae857a170 <unknown>
+#5 0xaaaae89c2204 <unknown>
+#6 0xaaaae89c50dc <unknown>
+#7 0xaaaae89c4c90 <unknown>
+#8 0xaaaae89b3928 <unknown>
+#9 0xaaaae89c5714 <unknown>
+#10 0xaaaae899c850 <unknown>
+#11 0xaaaae89df90c <unknown>
+#12 0xaaaae89dfaf0 <unknown>
+#13 0xaaaae89ee950 <unknown>
+#14 0xffff8b8e5978 <unknown>
+#15 0xffff8b94b7d8 <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/dpmb/app.py", line 137, in <module>
+    get_data(HEADLESS, DEBUG)
+  File "/app/dpmb/app.py", line 100, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/app.py", line 58, in wait_for_element
+    WebDriverWait(driver, 10).until(EC.alert_is_present())
+  File "/app/selenium_hub/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+2025-04-07 11:39:22,752 - INFO - program started
+2025-04-07 11:39:23,921 - INFO - webdriver ok
+2025-04-07 11:40:03,101 - INFO - finished normally

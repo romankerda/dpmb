@@ -31,13 +31,19 @@ def login(driver):
     passw_input_ele.send_keys(os.environ.get('PASSW'))
     time.sleep(10)
     
-    robot_check = driver.find_element(By.CSS_SELECTOR, '#altcha_checkbox')
-    robot_check.click()
-    
+    try:
+        robot_check = driver.find_element(By.CSS_SELECTOR, '#altcha_checkbox')
+        robot_check.click()
+        time.sleep(10)
+    except:
+        pass
     
     login_btn_loc = (By.CSS_SELECTOR, '#SubmitLogin')
     login_btn_ele = wait_for_element(driver, login_btn_loc)
+    print(login_btn_ele.text)
     login_btn_ele.click()
+    print('login btn clicked')
+
     time.sleep(3)
 
     return driver
