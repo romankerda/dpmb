@@ -35,42 +35,35 @@ def login(driver):
     robot_check.click()
     
     
-    login_btn_ele = driver.find_element(
-        By.CSS_SELECTOR, '#SubmitLogin')
-    
-
-    try:
-        # Try interacting with the page normally
-        driver.find_element(By.ID, "some-element").click()
-    except UnexpectedAlertPresentException:
-        try:
-            alert = driver.switch_to.alert
-            print(f"Alert says: {alert.text}")
-            alert.accept()  # or alert.dismiss()
-        except NoAlertPresentException:
-            print("Alert disappeared before it could be handled.")
-    finally:
-        login_btn_ele.click()
-        time.sleep(3)
+    login_btn_loc = (By.CSS_SELECTOR, '#SubmitLogin')
+    login_btn_ele = wait_for_element(driver, login_btn_loc)
+    login_btn_ele.click()
+    time.sleep(3)
 
     return driver
 
 
+from selenium.common.exceptions import TimeoutException
+
 def wait_for_element(driver, locator, timeout=30):
-    """
-    Wait for a single element to be present in the DOM and visible.
-
-    Args:
-        driver: Selenium WebDriver instance
-        locator: Tuple containing (By, locator) for the element
-        timeout: Maximum wait time in seconds (default is 30 seconds)
-
-    Returns:
-        WebElement instance for the waited element
-    """
     wait = WebDriverWait(driver, timeout)
-    element = wait.until(EC.visibility_of_element_located(locator))
-    return element
+    try:
+        element = wait.until(EC.visibility_of_element_located(locator))
+        return element
+    except UnexpectedAlertPresentException:
+        try:
+            WebDriverWait(driver, 10).until(EC.alert_is_present())
+            alert = driver.switch_to.alert
+            print(f"Unexpected alert: {alert.text}")
+            alert.accept()
+            time.sleep(2)  # give page a second to settle
+            return wait.until(EC.visibility_of_element_located(locator))  # retry
+        except NoAlertPresentException:
+            print("Alert disappeared before handling.")
+            return wait.until(EC.visibility_of_element_located(locator))
+    except TimeoutException:
+        print(f"Timeout waiting for element: {locator}")
+        raise
 
 
 
@@ -116,7 +109,7 @@ def get_data(headless, debug):
 if __name__ == '__main__':
 
     DEBUG = False
-    HEADLESS = True
+    HEADLESS = False
     finished_ok = False
 
     load_dotenv()
