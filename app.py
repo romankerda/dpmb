@@ -9,6 +9,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from selenium import webdriver
+from selenium.common.exceptions import (NoAlertPresentException,
+                                        UnexpectedAlertPresentException)
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
@@ -35,9 +37,22 @@ def login(driver):
     
     login_btn_ele = driver.find_element(
         By.CSS_SELECTOR, '#SubmitLogin')
-    login_btn_ele.click()
-    time.sleep(3)
     
+
+    try:
+        # Try interacting with the page normally
+        driver.find_element(By.ID, "some-element").click()
+    except UnexpectedAlertPresentException:
+        try:
+            alert = driver.switch_to.alert
+            print(f"Alert says: {alert.text}")
+            alert.accept()  # or alert.dismiss()
+        except NoAlertPresentException:
+            print("Alert disappeared before it could be handled.")
+    finally:
+        login_btn_ele.click()
+        time.sleep(3)
+
     return driver
 
 
