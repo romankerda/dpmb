@@ -1,5 +1,4 @@
-cd /app/selenium_hub
-. venv/bin/activate
+
+export OMP_NUM_THREADS=3
 cd /app/dpmb
-python dpmb.py
-deactivate
+uv run python dpmb.py

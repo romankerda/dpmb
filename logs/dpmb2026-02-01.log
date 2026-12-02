@@ -1,0 +1,59 @@
+2026-02-01 04:22:02,176 - INFO - program started
+2026-02-01 04:22:04,645 - INFO - webdriver ok
+2026-02-01 04:22:52,624 - ERROR - Exception occured: Traceback (most recent call last):
+  File "/app/dpmb/dpmb.py", line 57, in wait_for_element
+    element = wait.until(EC.visibility_of_element_located(locator))
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 129, in until
+    value = method(self._driver)
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/support/expected_conditions.py", line 217, in _predicate
+    return _element_if_visible(driver.find_element(*locator))
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/remote/webdriver.py", line 926, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/remote/webdriver.py", line 458, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/remote/errorhandler.py", line 231, in check_response
+    raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selenium.common.exceptions.UnexpectedAlertPresentException: Alert Text: Ověřování... počkejte.
+Message: unexpected alert open: {Alert text : Ověřování... počkejte.}
+  (Session info: chrome=132.0.6834.159)
+Stacktrace:
+#0 0xaaaab222f804 <unknown>
+#1 0xaaaab1d85168 <unknown>
+#2 0xaaaab1e02e04 <unknown>
+#3 0xaaaab1db94f8 <unknown>
+#4 0xaaaab1dba170 <unknown>
+#5 0xaaaab2202204 <unknown>
+#6 0xaaaab22050dc <unknown>
+#7 0xaaaab2204c90 <unknown>
+#8 0xaaaab21f3928 <unknown>
+#9 0xaaaab2205714 <unknown>
+#10 0xaaaab21dc850 <unknown>
+#11 0xaaaab221f90c <unknown>
+#12 0xaaaab221faf0 <unknown>
+#13 0xaaaab222e950 <unknown>
+#14 0xffffab445978 <unknown>
+#15 0xffffab4ab7d8 <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/dpmb/dpmb.py", line 140, in <module>
+    get_data(HEADLESS, DEBUG)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/dpmb.py", line 103, in get_data
+    prenest_ele = wait_for_element(driver, prenest_loc)
+  File "/app/dpmb/dpmb.py", line 61, in wait_for_element
+    WebDriverWait(driver, 10).until(EC.alert_is_present())
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/dpmb/venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py", line 138, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+2026-02-01 04:25:55,034 - INFO - webdriver ok
+2026-02-01 04:26:37,733 - INFO - finished normally
