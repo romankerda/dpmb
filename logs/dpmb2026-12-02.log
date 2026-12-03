@@ -1,3 +1,40 @@
 2026-12-02 00:22:01,589 - INFO - program started
 2026-12-02 00:22:03,033 - INFO - webdriver ok
 2026-12-02 00:22:42,433 - INFO - finished normally
+2026-12-02 23:18:57,536 - INFO - program started
+2026-12-02 23:18:58,008 - INFO - webdriver ok
+2026-12-02 23:20:17,777 - INFO - program started
+2026-12-02 23:21:11,644 - INFO - webdriver ok
+2026-12-02 23:25:11,486 - INFO - program started
+2026-12-02 23:25:11,946 - INFO - webdriver ok
+2026-12-02 23:30:25,146 - INFO - program started
+2026-12-02 23:30:25,681 - INFO - webdriver ok
+2026-12-02 23:41:35,271 - INFO - program started
+2026-12-02 23:41:35,802 - INFO - webdriver ok
+2026-12-02 23:44:13,358 - INFO - program started
+2026-12-02 23:44:13,832 - INFO - webdriver ok
+2026-12-02 23:45:07,373 - INFO - round finished for item: (STEF / MOBIL)
+2026-12-02 23:45:38,648 - INFO - round finished for item: (STEF karta )
+2026-12-02 23:45:46,366 - INFO - round finished for item: (ADELA)
+2026-12-02 23:45:54,048 - INFO - round finished for item: (Mobil)
+2026-12-02 23:46:49,485 - INFO - program started
+2026-12-02 23:46:49,981 - INFO - webdriver ok
+2026-12-02 23:48:12,978 - INFO - program started
+2026-12-02 23:48:13,479 - INFO - webdriver ok
+2026-12-02 23:49:02,966 - INFO - round finished for item: (STEF / MOBIL)
+2026-12-02 23:49:47,858 - INFO - round finished for item: (STEF karta )
+2026-12-02 23:50:35,341 - INFO - program started
+2026-12-02 23:50:35,805 - INFO - webdriver ok
+2026-12-02 23:51:27,338 - INFO - round finished for item: (STEF / MOBIL)
+2026-12-02 23:51:48,832 - INFO - round finished for item: (STEF karta )
+2026-12-02 23:52:10,896 - INFO - round finished for item: (ADELA)
+2026-12-02 23:52:32,631 - INFO - round finished for item: (Mobil)
+2026-12-02 23:52:54,455 - INFO - round finished for item: (Roman karta)
+2026-12-02 23:53:57,572 - INFO - program started
+2026-12-02 23:53:58,027 - INFO - webdriver ok
+2026-12-02 23:54:49,564 - INFO - round finished for item: (STEF / MOBIL)
+2026-12-03 00:06:04,896 - INFO - round finished for item: (STEF karta )
+2026-12-03 00:17:20,219 - INFO - round finished for item: (ADELA)
+2026-12-03 00:28:35,540 - INFO - round finished for item: (Mobil)
+2026-12-03 00:39:50,903 - INFO - round finished for item: (Roman karta)
+2026-12-03 07:10:50,467 - INFO - finished normally

@@ -97,17 +97,49 @@ def get_data(headless, debug):
     driver.get(URL)
     
     driver = login(driver)
+    
+    
+    prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
+    prenest_ele = wait_for_element(driver, prenest_loc)
+    prenest_ele.click()
+    
+            
+    form_loc = (By.CLASS_NAME, 'customer-tokens')
+    form_ele = wait_for_element(driver, form_loc)
+    
+    labels = form_ele.find_elements(By.TAG_NAME, 'label')   
+    labels_nr = len(labels)
 
-    for _ in range(2):
-        prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
-        prenest_ele = wait_for_element(driver, prenest_loc)
-        prenest_ele.click()
+    
+    for i in range(labels_nr):
         
+
+        for _ in range(2):
+            
+            
+            form_loc = (By.CLASS_NAME, 'customer-tokens')
+            form_ele = wait_for_element(driver, form_loc)
+            labels = form_ele.find_elements(By.TAG_NAME, 'label')   
+            labels[i].click()
+            time.sleep(1)
+            
+            potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
+            potvrdit_ele = wait_for_element(driver, potvrdit_loc)
+            potvrdit_ele.click()
+            
+            time.sleep(3)
         
-        potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
-        potvrdit_ele = wait_for_element(driver, potvrdit_loc)
-        potvrdit_ele.click()
-        print('round finished')
+            prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
+            prenest_ele = wait_for_element(driver, prenest_loc)
+            prenest_ele.click()
+            
+            time.sleep(3)
+            
+        form_ele = wait_for_element(driver, form_loc)
+        items = form_ele.find_elements(By.TAG_NAME, 'em')   
+        print(f'round finished for item: {items[i].text}')
+        logging.info(f'round finished for item: {items[i].text}') 
+        time.sleep(660)
         
     driver.quit()
 
