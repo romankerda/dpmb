@@ -1,21 +1,22 @@
 ---
 type: configuration
 title: Environment Variables and Runtime Switches
-description: Environment variables supply portal and mail credentials and the remote driver endpoint while source constants select execution modes.
+description: Environment variables supply credentials, the remote driver endpoint, and an optional browser-session file while source constants select execution modes.
 tags: [configuration, credentials, webdriver]
 generated:
-  at: "2026-12-02T21:50:21Z"
+  at: "2026-12-05T08:59:52Z"
 ---
 
 # Environment Variables and Runtime Switches
 
-Sources: [dpmb.py](../../dpmb.py), [mail.py](../../mail.py), [start.sh](../../start.sh).
+Sources: [dpmb.py](../../dpmb.py), [browser_session.py](../../browser_session.py), [mail.py](../../mail.py), [start.sh](../../start.sh).
 
 | Variable | Consumer | Meaning |
 | --- | --- | --- |
 | `NAME` | `login`, `send_mail` | Portal email input; also both email sender and recipient |
 | `PASSW` | `login` | Portal password |
 | `HOST` | `get_data` when `debug=False` | Selenium Remote WebDriver command executor URL |
+| `SESSION_FILE` | `browser_session` | Optional snapshot path on the Python host; defaults to `.state/brnoid-session.json` beside the script. `~` is expanded; relative overrides use the working directory |
 | `PASSW_MAIL` | `send_mail` | SMTP authentication password |
 | `OMP_NUM_THREADS` | Shell launcher | Exported as `3` by `start.sh` |
 
@@ -23,6 +24,7 @@ Sources: [dpmb.py](../../dpmb.py), [mail.py](../../mail.py), [start.sh](../../st
 - Helpers read variables with `os.getenv` or `os.environ.get`; no explicit required-variable validation exists.
 - Importing the modules alone does not load dotenv.
 - Credential values are intentionally omitted from this documentation.
+- Preserve the [browser session file](../workflows/browser-session.md) across runs or container replacements to retain login. Saved state is matched against `NAME`; credentials are still needed when the portal requires a new login.
 
 | Source constant | Default | Effect |
 | --- | --- | --- |

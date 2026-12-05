@@ -11,7 +11,7 @@ Repository-backed documentation of the Selenium automation for Brno iD ticket tr
 | [Architecture](architecture/index.md) | [Runtime and module responsibilities](architecture/runtime.md) |
 | [Configuration](configuration/index.md) | [Environment variables and runtime switches](configuration/settings.md) |
 | [Integrations](integrations/index.md) | [Brno iD portal](integrations/brnoid-portal.md), [email notifications](integrations/email-notifications.md) |
-| [Workflows](workflows/index.md) | [Ticket transfer](workflows/ticket-transfer.md), [element waiting](workflows/element-waiting.md), [retries and logging](workflows/retry-and-logging.md) |
+| [Workflows](workflows/index.md) | [Browser session reuse](workflows/browser-session.md), [ticket transfer](workflows/ticket-transfer.md), [element waiting](workflows/element-waiting.md), [retries and logging](workflows/retry-and-logging.md) |
 | [Runbooks](runbooks/index.md) | [Running and diagnosing the automation](runbooks/operation.md) |
 
 - Start with [runtime](architecture/runtime.md) for code ownership or [operation](runbooks/operation.md) for execution.

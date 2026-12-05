@@ -10,13 +10,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.common.exceptions import (NoAlertPresentException,
+                                        StaleElementReferenceException,
+                                        TimeoutException,
                                         UnexpectedAlertPresentException)
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from browser_session import TICKETS_URL, restore_session, save_session
 from mail import send_mail
+
+
+TICKETS_LOCATOR = (By.CSS_SELECTOR, '#ticket-list')
+LOGIN_LOCATOR = (By.CSS_SELECTOR, '#SubmitLogin')
 
 
 def login(driver):
@@ -44,12 +51,37 @@ def login(driver):
     login_btn_ele.click()
     print('login btn clicked')
 
-    time.sleep(3)
+    # Save immediately once the portal confirms login, before any ticket actions.
+    wait_for_element(driver, TICKETS_LOCATOR)
+    save_session(driver)
+    logging.info('Portal login successful')
 
     return driver
 
 
-from selenium.common.exceptions import TimeoutException
+def ensure_logged_in(driver):
+    def portal_state(browser):
+        for locator, state in ((TICKETS_LOCATOR, 'authenticated'), (LOGIN_LOCATOR, 'login')):
+            if any(element.is_displayed() for element in browser.find_elements(*locator)):
+                return state
+        return False
+
+    wait = WebDriverWait(
+        driver, 30, ignored_exceptions=(StaleElementReferenceException,)
+    )
+    message = 'Neither the ticket list nor the login form became visible'
+    driver.get(TICKETS_URL)
+    state = wait.until(portal_state, message)
+    if state == 'login' and restore_session(driver):
+        driver.get(TICKETS_URL)
+        state = wait.until(portal_state, message)
+    if state == 'login':
+        logging.info('Portal login required')
+        login(driver)
+    else:
+        logging.info('Portal session is already authenticated; skipping login')
+        save_session(driver)
+
 
 def wait_for_element(driver, locator, timeout=30):
     wait = WebDriverWait(driver, timeout)
@@ -72,6 +104,17 @@ def wait_for_element(driver, locator, timeout=30):
         raise
 
 
+def wait_with_keepalive(driver, seconds):
+    """Keep the Grid session active without changing the portal during a pause."""
+    deadline = time.monotonic() + seconds
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return
+        time.sleep(min(60, remaining))
+        # A session-scoped command resets the Grid node's inactivity timeout.
+        _ = driver.current_url
+
 
 def get_data(headless, debug):
     options = Options()
@@ -88,65 +131,58 @@ def get_data(headless, debug):
         host = os.getenv('HOST')
         driver = webdriver.Remote(command_executor=host, options=options)
 
-    driver.maximize_window()
-    print('webdriver ok')
-    logging.info('webdriver ok')
-    driver.implicitly_wait(3)
+    try:
+        driver.maximize_window()
+        print('webdriver ok')
+        logging.info('webdriver ok')
+        driver.implicitly_wait(3)
 
-    URL = 'https://www.brnoid.cz/cs/moje-jizdenky?from=idsjmk'
-    driver.get(URL)
-    
-    driver = login(driver)
-    
-    
-    prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
-    prenest_ele = wait_for_element(driver, prenest_loc)
-    prenest_ele.click()
-    
-            
-    form_loc = (By.CLASS_NAME, 'customer-tokens')
-    form_ele = wait_for_element(driver, form_loc)
-    
-    labels = form_ele.find_elements(By.TAG_NAME, 'label')   
-    labels_nr = len(labels)
+        ensure_logged_in(driver)
 
-    
-    for i in range(labels_nr):
-        
+        prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
+        prenest_ele = wait_for_element(driver, prenest_loc)
+        prenest_ele.click()
 
-        for _ in range(2):
-            
-            
-            form_loc = (By.CLASS_NAME, 'customer-tokens')
-            form_ele = wait_for_element(driver, form_loc)
-            labels = form_ele.find_elements(By.TAG_NAME, 'label')   
-            labels[i].click()
-            time.sleep(1)
-            
-            potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
-            potvrdit_ele = wait_for_element(driver, potvrdit_loc)
-            potvrdit_ele.click()
-            
-            time.sleep(3)
-        
-            prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
-            prenest_ele = wait_for_element(driver, prenest_loc)
-            prenest_ele.click()
-            
-            time.sleep(3)
-            
+        form_loc = (By.CLASS_NAME, 'customer-tokens')
         form_ele = wait_for_element(driver, form_loc)
-        items = form_ele.find_elements(By.TAG_NAME, 'em')   
-        print(f'round finished for item: {items[i].text}')
-        logging.info(f'round finished for item: {items[i].text}') 
-        time.sleep(660)
-        
-    driver.quit()
+        labels = form_ele.find_elements(By.TAG_NAME, 'label')
+        labels_nr = len(labels)
+
+        for i in range(labels_nr):
+            for _ in range(2):
+                form_loc = (By.CLASS_NAME, 'customer-tokens')
+                form_ele = wait_for_element(driver, form_loc)
+                labels = form_ele.find_elements(By.TAG_NAME, 'label')
+                labels[i].click()
+                time.sleep(1)
+
+                potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
+                potvrdit_ele = wait_for_element(driver, potvrdit_loc)
+                potvrdit_ele.click()
+
+                time.sleep(3)
+
+                prenest_loc = (By.CSS_SELECTOR, '#ticket-list > tbody > tr:nth-child(1) > td:nth-child(4) > form > input.anchor')
+                prenest_ele = wait_for_element(driver, prenest_loc)
+                prenest_ele.click()
+
+                time.sleep(3)
+
+            form_ele = wait_for_element(driver, form_loc)
+            items = form_ele.find_elements(By.TAG_NAME, 'em')
+            print(f'round finished for item: {items[i].text}')
+            logging.info(f'round finished for item: {items[i].text}')
+            wait_with_keepalive(driver, 660)
+    finally:
+        try:
+            driver.quit()
+        except Exception:
+            logging.warning('Failed to close WebDriver session', exc_info=True)
 
 
 if __name__ == '__main__':
 
-    DEBUG = False
+    DEBUG = True
     HEADLESS = False
     finished_ok = False
 
