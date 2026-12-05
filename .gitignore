@@ -108,6 +108,7 @@ celerybeat.pid
 
 # Environments
 .env
+.state/
 .venv
 env/
 venv/
