@@ -320,3 +320,37 @@ ModuleNotFoundError: No module named 'dotenv'
 /app/dpmb/start.sh: 4: .: cannot open venv/bin/activate: No such file
 /app/dpmb/start.sh: 4: .: cannot open venv/bin/activate: No such file
 /app/dpmb/start.sh: 4: .: cannot open venv/bin/activate: No such file
+Traceback (most recent call last):
+  File "/app/dpmb/dpmb.py", line 185, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 642, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 432, in docmd
+    return self.getreply()
+           ^^^^^^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 405, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed
+Traceback (most recent call last):
+  File "/app/dpmb/dpmb.py", line 185, in <module>
+    send_mail('salinkarta issue...', None)
+  File "/app/dpmb/mail.py", line 55, in send_mail
+    session.login(sender_email, sender_pass)
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 642, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 432, in docmd
+    return self.getreply()
+           ^^^^^^^^^^^^^^^
+  File "/home/roman/.local/share/uv/python/cpython-3.12.8-linux-aarch64-gnu/lib/python3.12/smtplib.py", line 405, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed

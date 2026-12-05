@@ -113,14 +113,15 @@ def get_data(headless, debug):
     
     for i in range(labels_nr):
         
+        j = labels_nr - i - 1
 
         for _ in range(2):
             
-            
+
             form_loc = (By.CLASS_NAME, 'customer-tokens')
             form_ele = wait_for_element(driver, form_loc)
             labels = form_ele.find_elements(By.TAG_NAME, 'label')   
-            labels[i].click()
+            labels[j].click()
             time.sleep(1)
             
             potvrdit_loc = (By.CSS_SELECTOR, '#my-tickets > main > div.customer-tokens > form > input.btn.btn-default.pull-right')
@@ -137,8 +138,8 @@ def get_data(headless, debug):
             
         form_ele = wait_for_element(driver, form_loc)
         items = form_ele.find_elements(By.TAG_NAME, 'em')   
-        print(f'round finished for item: {items[i].text}')
-        logging.info(f'round finished for item: {items[i].text}') 
+        print(f'round finished for item: {items[j].text}')
+        logging.info(f'round finished for item: {items[j].text}') 
         time.sleep(660)
         
     driver.quit()
